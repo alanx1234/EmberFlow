@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Papa from "papaparse";
+import { Msun } from "@/components/msun";
 
 export interface ParsedCsv {
   fileName: string;
@@ -75,7 +76,7 @@ export function BatchUploader({ onParsed, onError }: BatchUploaderProps) {
           <>
             <div className="big">Drop a CSV here, or click to browse</div>
             <div>
-              One row per star. Rotation period (days) and mass (M☉) are required.
+              One row per star. Rotation period (days) and mass (<Msun />) are required.
             </div>
             <a
               className="example-link"

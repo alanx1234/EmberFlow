@@ -13,6 +13,7 @@ import { BatchTable, MAX_COMPARE } from "@/components/batch-table";
 import { outOfRange } from "@/lib/training-range";
 import { PosteriorChart } from "@/components/posterior-chart";
 import { CompareEntry, PosteriorCompare, COMPARE_COLORS } from "@/components/posterior-compare";
+import { Msun } from "@/components/msun";
 
 // Sent per request to the Cloud Run bridge (2 GB / 2 CPU). 500/request runs in
 // ~6s there, comfortably under the proxy timeout, with no memory pressure.
@@ -310,7 +311,7 @@ export default function BatchPage() {
                       {inspected.mass_msun_err > 0 && (
                         <small> ± {sigFigs(inspected.mass_msun_err, 2)}</small>
                       )}{" "}
-                      <small>M☉</small>
+                      <small><Msun /></small>
                     </dd>
                   </div>
                   <div>

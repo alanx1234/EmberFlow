@@ -14,6 +14,7 @@ import {
   VLine,
 } from "./density-chart";
 import { CopyLinkButton } from "./copy-link";
+import { Msun } from "@/components/msun";
 
 const CURVE_COLOR = "#1f7a8c";
 const CURVE_FILL = "rgba(31, 122, 140, 0.10)";
@@ -59,7 +60,7 @@ export function ForwardResult({ result }: { result: RotationResponse }) {
       <section className="card result-hero" aria-live="polite">
         <div className="label">Predicted rotation period</div>
         <div className="star-name">
-          at {ageText}, {sigFigs(input.mass_msun)} M☉
+          at {ageText}, {sigFigs(input.mass_msun)} <Msun />
         </div>
         <div className="estimate">
           {sigFigs(summary.p50_days)}

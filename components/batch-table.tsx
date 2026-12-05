@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { ReactNode, useMemo, useState } from "react";
 import { BatchResult } from "@/lib/schemas";
 import { formatAgeWithErrors, sigFigs } from "@/lib/format-age";
 import { outOfRange, TrainingRange } from "@/lib/training-range";
+import { Msun } from "@/components/msun";
 
 export const MAX_COMPARE = 5;
 const PAGE_SIZE = 25;
@@ -53,7 +54,7 @@ export function BatchTable({
   const clampedPage = Math.min(page, pageCount - 1);
   const visible = rows.slice(clampedPage * PAGE_SIZE, (clampedPage + 1) * PAGE_SIZE);
 
-  const header = (key: SortKey, label: string, numeric = false) => (
+  const header = (key: SortKey, label: ReactNode, numeric = false) => (
     <th
       className={`sortable${numeric ? " num" : ""}`}
       onClick={() => {
@@ -107,7 +108,7 @@ export function BatchTable({
               <th aria-label="Compare selection" />
               {header("source_id", "Source ID")}
               {header("prot_days", "Period (d)", true)}
-              {header("mass_msun", "Mass (M☉)", true)}
+              {header("mass_msun", <>Mass (<Msun />)</>, true)}
               {header("age_gyr", "Median age", true)}
               <th className="num">− unc.</th>
               <th className="num">+ unc.</th>

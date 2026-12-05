@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BIBTEX, CITATION_NOTE } from "@/lib/citation";
 import { CodeBlock } from "@/components/code-block";
 import { FigureTabs } from "@/components/figure-tabs";
+import { Msun } from "@/components/msun";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -89,10 +90,10 @@ export default function DocsPage() {
               <sub>rot</sub>
             </li>
             <li>
-              <strong>Stellar mass</strong> (M☉)
+              <strong>Stellar mass</strong> (<Msun />)
             </li>
             <li>
-              <strong>Mass uncertainty</strong> (M☉, 1σ), preferably a
+              <strong>Mass uncertainty</strong> (<Msun />, 1σ), preferably a
               symmetric mass uncertainty. Asymmetric uncertainties are
               averaged,{" "}
               <span style={{ whiteSpace: "nowrap" }}>
@@ -192,15 +193,21 @@ export default function DocsPage() {
           <p>The released model was trained on:</p>
           <ul className="range-list">
             <li>
-              <strong>Mass</strong>
-              <span>0.093–0.674 M☉</span>
+              <strong>
+                Mass <i className="range-sym">M<sub>★</sub></i>
+              </strong>
+              <span>0.093–0.674 <Msun /></span>
             </li>
             <li>
-              <strong>Rotation period</strong>
+              <strong>
+                Rotation period <i className="range-sym">P<sub className="upright">rot</sub></i>
+              </strong>
               <span>0.0288–200 days</span>
             </li>
             <li>
-              <strong>Age</strong>
+              <strong>
+                Age <i className="range-sym">τ</i>
+              </strong>
               <span>0.8 Myr–11.5 Gyr</span>
             </li>
           </ul>
@@ -352,23 +359,23 @@ export default function DocsPage() {
           </div>
 
           <h2 id="limitations">Limitations</h2>
-          <ul>
+          <ul className="point-list">
             <li>
-              <strong>Fast rotators are weakly constrained:</strong> EmberFlow
+              <strong>Fast rotators are weakly constrained.</strong> EmberFlow
               performs best for slow rotators that have converged onto the
               slow-rotating sequence. Fast rotators tend to give broad or
               multimodal posteriors, since a single fast period can map to
               several ages.
             </li>
             <li>
-              <strong>Sparse coverage at the extremes:</strong> The training
+              <strong>Sparse coverage at the extremes.</strong> The training
               catalog has fewer stars at the youngest and oldest
-              ages, as well as at the lowest masses, meaning estimates there are less 
+              ages, as well as at the lowest masses, meaning estimates there are less
               reliable. However, this is a common issue in M dwarf gyrochronology in general.
             </li>
             <li>
-              <strong>Extrapolation: </strong> The flow extrapolates outside of the training ranges
-              , so these predictions should be treated with
+              <strong>Extrapolation.</strong> The flow extrapolates outside of
+              the training ranges, so these predictions should be treated with
               caution.
             </li>
           </ul>

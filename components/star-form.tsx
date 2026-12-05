@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { AgeRequest, ModelInfo } from "@/lib/schemas";
 import { sigFigs } from "@/lib/format-age";
+import { Msun } from "@/components/msun";
 
 interface StarFormProps {
   onSubmit: (req: AgeRequest) => void;
@@ -124,7 +125,7 @@ export function StarForm({ onSubmit, busy, modelInfo, initial }: StarFormProps) 
               placeholder="e.g. 0.55"
               aria-invalid={!!errors.mass}
             />
-            <span className="unit">M☉</span>
+            <span className="unit"><Msun /></span>
           </div>
           {errors.mass && <div className="error-text">{errors.mass}</div>}
         </div>
@@ -153,7 +154,7 @@ export function StarForm({ onSubmit, busy, modelInfo, initial }: StarFormProps) 
               placeholder="e.g. 0.02"
               aria-invalid={!!errors.massErr}
             />
-            <span className="unit">M☉</span>
+            <span className="unit"><Msun /></span>
           </div>
           {errors.massErr && <div className="error-text">{errors.massErr}</div>}
         </div>

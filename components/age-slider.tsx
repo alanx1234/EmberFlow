@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { postRotation } from "@/lib/api";
 import { RotationResponse } from "@/lib/schemas";
 import { formatAgeGyr, sigFigs } from "@/lib/format-age";
+import { Msun } from "@/components/msun";
 
 interface AgeSliderProps {
   massMsun: number;
@@ -88,7 +89,7 @@ export function AgeSlider({
           <span className="mass-chip-label">fixed mass</span>
           <span className="mass-chip-value">
             {sigFigs(massMsun)}
-            {massMsunErr > 0 && <> ± {sigFigs(massMsunErr)}</>} M☉
+            {massMsunErr > 0 && <> ± {sigFigs(massMsunErr)}</>} <Msun />
           </span>
         </div>
       </div>

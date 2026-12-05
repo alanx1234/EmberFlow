@@ -6,6 +6,7 @@ import { postRotationMap } from "@/lib/api";
 import { RotationMapResponse } from "@/lib/schemas";
 import { formatAgeGyr, sigFigs } from "@/lib/format-age";
 import { PlotlyChart } from "./plotly-chart";
+import { Msun } from "@/components/msun";
 
 interface RotationMapProps {
   ageGyr: number;
@@ -199,7 +200,7 @@ export function RotationMap({
             <span className="map-legend-line" aria-hidden />
           )}
           <span className="map-legend-label">
-            your star, {sigFigs(massMsun)} M☉
+            your star, {sigFigs(massMsun)} <Msun />
             {starProtDays ? `, ${sigFigs(starProtDays)} d` : ""}
           </span>
         </span>

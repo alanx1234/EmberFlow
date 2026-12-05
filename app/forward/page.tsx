@@ -8,6 +8,7 @@ import { ForwardResult } from "@/components/forward-result";
 import { AgeSlider } from "@/components/age-slider";
 import { RotationMap } from "@/components/rotation-map";
 import { numParam, readParams, writeParams } from "@/lib/share";
+import { Msun } from "@/components/msun";
 
 interface Explore {
   id: number;
@@ -196,7 +197,7 @@ export default function ForwardPage() {
                     placeholder="e.g. 0.35"
                     aria-invalid={!!errors.mass}
                   />
-                  <span className="unit">M☉</span>
+                  <span className="unit"><Msun /></span>
                 </div>
                 {errors.mass && <div className="error-text">{errors.mass}</div>}
               </div>
@@ -225,7 +226,7 @@ export default function ForwardPage() {
                     placeholder="e.g. 0.02"
                     aria-invalid={!!errors.massErr}
                   />
-                  <span className="unit">M☉</span>
+                  <span className="unit"><Msun /></span>
                 </div>
                 {errors.massErr && (
                   <div className="error-text">{errors.massErr}</div>
