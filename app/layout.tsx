@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s · EmberFlow",
   },
   description:
-    "Probabilistic stellar ages for M dwarfs from rotation period and mass, powered by the EmberFlow conditional normalizing flow.",
+    "Estimate M dwarf ages from rotation period and mass, with a full age posterior for every star.",
 };
 
 export default function RootLayout({

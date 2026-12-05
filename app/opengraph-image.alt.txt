@@ -1,1 +1,1 @@
-EmberFlow: probabilistic ages for M dwarfs
+EmberFlow: M dwarf ages from rotation period and mass
