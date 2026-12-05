@@ -44,21 +44,18 @@ export default function RootLayout({
         </header>
         <main>{children}</main>
         <footer className="footer">
-          <div className="container inner">
-            <span>
+          <div className="container footer-bottom">
+            <span className="footer-credit">
+              <span className="ember" aria-hidden />
               EmberFlow · Xia, Van-Lane, Theissen, Cloutier, Gagné &amp; Speagle ·{" "}
               <Link href="/docs#citation">How to cite</Link>
             </span>
             <span>
-              <a
-                href="https://github.com/alanx1234/ChronoFlow-EmberFlow"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
-              {" · "}
-              <Link href="/docs">Documentation</Link>
+              Built on{" "}
+              <a href="https://arxiv.org/abs/2412.12244" target="_blank" rel="noreferrer">
+                ChronoFlow
+              </a>{" "}
+              (Van-Lane et al. 2025)
             </span>
           </div>
         </footer>

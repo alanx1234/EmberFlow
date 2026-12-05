@@ -70,30 +70,50 @@ export function AgeSlider({
     }
   };
 
+  const pct = Math.min(1, Math.max(0, t));
+  // decade ticks inside the trained range
+  const ticks = [0.001, 0.01, 0.1, 1, 10]
+    .filter((g) => g >= minGyr && g <= maxGyr)
+    .map((g) => ({ g, x: (Math.log10(g) - logMin) / (logMax - logMin) }));
+
   return (
-    <section className="card" style={{ marginTop: "1.25rem" }}>
-      <div className="card-title">Explore</div>
-      <p className="note" style={{ marginTop: 0, marginBottom: "0.6rem" }}>
-        Drag the age slider to see how the learned rotation-period distribution
-        changes with age, at a fixed {sigFigs(massMsun)} M☉.
-      </p>
-      <div className="age-slider-row">
-        <input
-          className="age-slider"
-          type="range"
-          min={0}
-          max={1}
-          step={0.002}
-          value={Math.min(1, Math.max(0, t))}
-          onChange={(e) => onSlide(Number(e.target.value))}
-          aria-label="Age"
-        />
-        <div className="age-slider-value">{formatAgeGyr(ageGyr).text}</div>
+    <section className="card explore" style={{ marginTop: "1.25rem" }}>
+      <div className="explore-head">
+        <div className="card-title" style={{ margin: 0 }}>Explore age</div>
+        <div className="mass-chip" title="Mass is held fixed while you drag">
+          <span className="mass-chip-label">fixed mass</span>
+          <span className="mass-chip-value">
+            {sigFigs(massMsun)}
+            {massMsunErr > 0 && <> ± {sigFigs(massMsunErr)}</>} M☉
+          </span>
+        </div>
       </div>
+
+      <div className="explore-readout">
+        <span className="explore-age">{formatAgeGyr(ageGyr).text}</span>
+      </div>
+
+      <input
+        className="age-slider"
+        type="range"
+        min={0}
+        max={1}
+        step={0.002}
+        value={pct}
+        onChange={(e) => onSlide(Number(e.target.value))}
+        aria-label="Age"
+        style={{ "--fill": `${pct * 100}%` } as React.CSSProperties}
+      />
       <div className="age-slider-scale">
-        <span>{formatAgeGyr(minGyr).text}</span>
-        <span>{formatAgeGyr(maxGyr).text}</span>
+        {ticks.map(({ g, x }) => (
+          <span key={g} style={{ left: `${x * 100}%` }}>
+            {formatAgeGyr(g).text}
+          </span>
+        ))}
       </div>
+      <p className="explore-hint">
+        Drag to see how the learned rotation-period distribution changes with age.
+      </p>
     </section>
   );
 }

@@ -899,18 +899,57 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 
 /* ------------------------------------------------------- forward age slider */
 
-.age-slider-row {
+.explore-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
+}
+.mass-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(241, 90, 53, 0.35);
+  border-left: 3px solid var(--accent-ember);
+  border-radius: var(--radius-sm);
+  background: rgba(241, 90, 53, 0.05);
+}
+.mass-chip-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.mass-chip-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}
+.explore-readout {
+  text-align: center;
+  margin: 1rem 0 0.9rem;
+}
+.explore-age {
+  font-family: var(--font-primary);
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--posterior-dark);
+  font-variant-numeric: tabular-nums;
 }
 .age-slider {
   -webkit-appearance: none;
   appearance: none;
-  flex: 1;
+  display: block;
+  width: 100%;
   height: 6px;
+  margin: 0;
   border-radius: 999px;
-  background: var(--border-strong);
+  background: linear-gradient(90deg, var(--accent-warm), var(--accent-ember)) 0 / var(--fill, 0%) 100% no-repeat,
+    var(--border);
   outline: none;
   cursor: pointer;
 }
@@ -920,37 +959,48 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--accent-ember);
-  border: 2px solid #fff;
-  box-shadow: 0 1px 5px rgba(241, 90, 53, 0.55);
-  cursor: pointer;
+  background: #fff;
+  border: 3px solid var(--accent-ember);
+  cursor: grab;
 }
 .age-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: var(--accent-ember);
-  border: 2px solid #fff;
-  box-shadow: 0 1px 5px rgba(241, 90, 53, 0.55);
-  cursor: pointer;
+  background: #fff;
+  border: 3px solid var(--accent-ember);
+  cursor: grab;
 }
+.age-slider:active::-webkit-slider-thumb { cursor: grabbing; }
 .age-slider:focus-visible {
   box-shadow: 0 0 0 3px rgba(241, 90, 53, 0.18);
 }
-.age-slider-value {
-  font-family: var(--font-secondary);
-  font-weight: 700;
-  font-size: 1.05rem;
-  min-width: 5.5rem;
-  text-align: right;
-  color: var(--posterior-dark);
-}
 .age-slider-scale {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.35rem;
-  font-size: 0.78rem;
+  position: relative;
+  height: 1.4rem;
+  margin: 0.45rem 9px 0;
+  font-size: 0.75rem;
   color: var(--text-muted);
+}
+.age-slider-scale span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.age-slider-scale span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.45rem;
+  width: 1px;
+  height: 5px;
+  background: var(--border-strong);
+}
+.explore-hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
 }
 
 /* ------------------------------------------------- interactive column mapper */
@@ -1125,18 +1175,19 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .map-menu-item .hint { margin-left: 0; }
 
 .footer {
+  margin-top: 4rem;
   border-top: 1px solid var(--border);
-  margin-top: 3rem;
-  padding: 1.6rem 0 2.2rem;
+  background: #f3efe6;
   color: var(--text-muted);
   font-size: 0.85rem;
 }
-
-.footer .inner {
+.footer-bottom {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+  padding-top: 1.5rem;
+  padding-bottom: 1.8rem;
 }
 
 .docs-prose { max-width: 46rem; }
@@ -1195,9 +1246,24 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   line-height: 1.9;
 }
 
-.toc a, .footer a { color: var(--text-muted); text-decoration: none; transition: color 120ms; }
-.toc a { display: block; }
-.toc a:hover, .footer a:hover { color: var(--accent-ember-dark); }
+.toc a { display: block; color: var(--text-muted); text-decoration: none; transition: color 120ms; }
+.toc a:hover { color: var(--accent-ember-dark); }
+.footer-credit .ember {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.45rem;
+  vertical-align: 0.05em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--accent-warm), var(--accent-strong) 55%, var(--posterior-dark));
+  box-shadow: 0 0 6px rgba(242, 95, 92, 0.4);
+}
+.footer a {
+  color: var(--accent-ember-dark);
+  font-weight: 500;
+  text-decoration: none;
+}
+.footer a:hover { text-decoration: underline; }
 
 .docs-layout {
   display: grid;
@@ -1252,3 +1318,11 @@ kbd.check {
   font-size: 0.875rem;
   color: var(--text-muted);
 }
+
+/* keep the footer at the bottom of short pages */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
