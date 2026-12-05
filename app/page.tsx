@@ -5,12 +5,44 @@ import { getModelInfo, postAge, ApiError } from "@/lib/api";
 import { AgeRequest, AgeResponse, ModelInfo } from "@/lib/schemas";
 import { StarForm } from "@/components/star-form";
 import { AgeResult } from "@/components/age-result";
+import { numParam, readParams, writeParams } from "@/lib/share";
 
 export default function EstimatePage() {
   const [modelInfo, setModelInfo] = useState<ModelInfo | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AgeResponse | null>(null);
+  const [initial, setInitial] = useState<{
+    key: number;
+    values: { name?: string; prot?: string; mass?: string; massErr?: string };
+  }>({ key: 0, values: {} });
+
+  // a shared link (?prot=…&mass=…&err=…&name=…) fills the form and runs it
+  useEffect(() => {
+    const p = readParams();
+    const prot = numParam(p, "prot");
+    const mass = numParam(p, "mass");
+    if (prot === null || mass === null || prot <= 0 || mass <= 0) return;
+    const err = numParam(p, "err") ?? 0;
+    const name = p.get("name")?.trim() || null;
+    setInitial({
+      key: 1,
+      values: {
+        name: name ?? "",
+        prot: `${prot}`,
+        mass: `${mass}`,
+        massErr: err ? `${err}` : "",
+      },
+    });
+    void run({
+      source_id: name,
+      prot_days: prot,
+      mass_msun: mass,
+      mass_msun_err: err,
+      prior: "flat_in_log_age",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     getModelInfo().then(setModelInfo).catch(() => {
@@ -23,6 +55,12 @@ export default function EstimatePage() {
     setError(null);
     try {
       setResult(await postAge(req));
+      writeParams({
+        prot: req.prot_days,
+        mass: req.mass_msun,
+        err: req.mass_msun_err || null,
+        name: req.source_id,
+      });
     } catch (e) {
       setResult(null);
       setError(e instanceof ApiError ? e.message : "Something went wrong running inference.");
@@ -47,7 +85,13 @@ export default function EstimatePage() {
       <div className="two-col">
         <section className="card">
           <div className="card-title">Star inputs</div>
-          <StarForm onSubmit={run} busy={busy} modelInfo={modelInfo} />
+          <StarForm
+            key={initial.key}
+            initial={initial.values}
+            onSubmit={run}
+            busy={busy}
+            modelInfo={modelInfo}
+          />
         </section>
 
         <div>

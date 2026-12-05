@@ -1,10 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { AgeResponse } from "@/lib/schemas";
 import { formatAgeGyr, formatAgeWithErrors, intervalText } from "@/lib/format-age";
 import { posteriorToCsv } from "@/lib/csv";
 import { downloadCsv, slugify } from "@/lib/download";
 import { PosteriorChart } from "./posterior-chart";
+import { CopyLinkButton } from "./copy-link";
+import { RotationMap } from "./rotation-map";
 
 /** Result card + posterior chart for a single-star estimate. */
 export function AgeResult({ result }: { result: AgeResponse }) {
@@ -16,6 +19,7 @@ export function AgeResult({ result }: { result: AgeResponse }) {
     summary.p84_gyr - summary.p50_gyr,
   );
   const name = input.source_id?.trim() || null;
+  const [view, setView] = useState<"posterior" | "map">("posterior");
 
   return (
     <div className="result-in">
@@ -30,7 +34,7 @@ export function AgeResult({ result }: { result: AgeResponse }) {
           −{fmt.errLo} / +{fmt.errHi} {fmt.unit}
         </div>
 
-        <div className="result-details">
+        <div className="result-details rows">
           <div className="detail-item">
             <div className="k">
               Posterior mode
@@ -65,20 +69,55 @@ export function AgeResult({ result }: { result: AgeResponse }) {
       </section>
 
       <section className="card" style={{ marginTop: "1.25rem" }}>
-        <div className="card-title">
-          Age posterior
-          <span className="title-math">
-            p(log₁₀ τ | P<sub>rot</sub>, M<sub>★</sub>, σ<sub>M</sub>)
-          </span>
+        <div className="card-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === "posterior"}
+            className={view === "posterior" ? "active" : ""}
+            onClick={() => setView("posterior")}
+          >
+            Age posterior
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === "map"}
+            className={view === "map" ? "active" : ""}
+            onClick={() => setView("map")}
+          >
+            Rotation map
+          </button>
         </div>
-        <div className="chart-box">
-          <PosteriorChart
-            posterior={posterior}
-            p16Gyr={summary.p16_gyr}
-            p50Gyr={summary.p50_gyr}
-            p84Gyr={summary.p84_gyr}
+        <div className="card-tab-math">
+          {view === "posterior" ? (
+            <>p(log₁₀ τ | P<sub>rot</sub>, M<sub>★</sub>, σ<sub>M</sub>)</>
+          ) : (
+            <>
+              p(log₁₀ P<sub>rot</sub> | τ, M<sub>★</sub>) at your star&apos;s median age,{" "}
+              {formatAgeGyr(summary.p50_gyr).text}
+            </>
+          )}
+        </div>
+        {view === "posterior" ? (
+          <div className="chart-box">
+            <PosteriorChart
+              posterior={posterior}
+              p16Gyr={summary.p16_gyr}
+              p50Gyr={summary.p50_gyr}
+              p84Gyr={summary.p84_gyr}
+            />
+          </div>
+        ) : (
+          <RotationMap
+            bare
+            ageGyr={summary.p50_gyr}
+            massMsun={input.mass_msun}
+            massMsunErr={input.mass_msun_err}
+            starProtDays={input.prot_days}
+            caption={null}
           />
-        </div>
+        )}
         <div className="btn-row" style={{ marginTop: "0.8rem" }}>
           <span
             style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
@@ -101,8 +140,10 @@ export function AgeResult({ result }: { result: AgeResponse }) {
               i
             </span>
           </span>
+          <CopyLinkButton />
         </div>
       </section>
+
     </div>
   );
 }

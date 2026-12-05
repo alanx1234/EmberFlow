@@ -7,6 +7,7 @@ import { sigFigs } from "@/lib/format-age";
 import { ForwardResult } from "@/components/forward-result";
 import { AgeSlider } from "@/components/age-slider";
 import { RotationMap } from "@/components/rotation-map";
+import { numParam, readParams, writeParams } from "@/lib/share";
 
 interface Explore {
   id: number;
@@ -32,6 +33,22 @@ export default function ForwardPage() {
     getModelInfo().then(setModelInfo).catch(() => {});
   }, []);
 
+  // a shared link (?age=…&unit=Myr&mass=…&err=…) fills the form and runs it
+  useEffect(() => {
+    const p = readParams();
+    const a = numParam(p, "age");
+    const m = numParam(p, "mass");
+    if (a === null || m === null || a <= 0 || m <= 0) return;
+    const unit = p.get("unit") === "Myr" ? "Myr" : "Gyr";
+    const me = numParam(p, "err") ?? 0;
+    setAge(`${a}`);
+    setAgeUnit(unit);
+    setMass(`${m}`);
+    setMassErr(me ? `${me}` : "");
+    void predict(unit === "Gyr" ? a : a / 1000, unit, m, me);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const parse = (v: string): number | null => {
     const n = Number(v.trim());
     return v.trim() !== "" && Number.isFinite(n) ? n : null;
@@ -49,20 +66,29 @@ export default function ForwardPage() {
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
 
-    const ageGyr = ageUnit === "Gyr" ? a! : a! / 1000;
+    await predict(ageUnit === "Gyr" ? a! : a! / 1000, ageUnit, m!, me!);
+  };
+
+  const predict = async (ageGyr: number, unit: "Myr" | "Gyr", m: number, me: number) => {
     setBusy(true);
     setError(null);
     try {
       const res = await postRotation({
         age_gyr: ageGyr,
-        mass_msun: m!,
-        mass_msun_err: me!,
+        mass_msun: m,
+        mass_msun_err: me,
         n_samples: 0,
       });
       setResult(res);
       // reset the explore slider to this new prediction (id remounts it)
-      setExplore({ id: Date.now(), mass: m!, massErr: me!, age: ageGyr });
+      setExplore({ id: Date.now(), mass: m, massErr: me, age: ageGyr });
       setMapAge(ageGyr);
+      writeParams({
+        age: unit === "Gyr" ? ageGyr : +(ageGyr * 1000).toPrecision(6),
+        unit: unit === "Myr" ? "Myr" : null,
+        mass: m,
+        err: me || null,
+      });
     } catch (err) {
       setResult(null);
       setExplore(null);

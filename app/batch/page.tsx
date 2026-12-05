@@ -387,12 +387,12 @@ export default function BatchPage() {
 
           {selectedIdxs.length > 0 && (
             <section className="card" style={{ marginTop: "1.25rem" }}>
-              <h3 style={{ marginBottom: "0.3rem" }}>
-                Posterior comparison{" "}
-                <span className="hint">
-                  ({selectedIdxs.length} of {MAX_COMPARE} stars)
+              <div className="card-title">
+                Posterior comparison
+                <span className="title-math">
+                  {selectedIdxs.length} of {MAX_COMPARE} stars
                 </span>
-              </h3>
+              </div>
               {selectedIdxs.length === 1 && (
                 <p className="note" style={{ marginBottom: "0.6rem" }}>
                   Select at least one more row to compare posteriors.

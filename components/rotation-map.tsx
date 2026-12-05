@@ -11,6 +11,11 @@ interface RotationMapProps {
   ageGyr: number;
   massMsun: number;
   massMsunErr: number;
+  /** mark a star at (massMsun, starProtDays) instead of drawing a mass line */
+  starProtDays?: number;
+  caption?: React.ReactNode;
+  /** render only the chart and legend, for embedding in another card */
+  bare?: boolean;
 }
 
 // paper-to-ember: low density fades into the page, high density is deep plum
@@ -29,7 +34,14 @@ const PROT_TICKS = [0.1, 1, 10, 100];
 /** Live map of p(log P_rot | age, M) across the trained mass range at one age.
  * Requests are coalesced like the age slider: at most one in flight, and the
  * latest age is fetched when it finishes. */
-export function RotationMap({ ageGyr, massMsun, massMsunErr }: RotationMapProps) {
+export function RotationMap({
+  ageGyr,
+  massMsun,
+  massMsunErr,
+  starProtDays,
+  caption,
+  bare = false,
+}: RotationMapProps) {
   const [map, setMap] = useState<RotationMapResponse | null>(null);
   const [failed, setFailed] = useState(false);
   const inFlight = useRef(false);
@@ -75,8 +87,26 @@ export function RotationMap({ ageGyr, massMsun, massMsunErr }: RotationMapProps)
         customdata: prot.map((p) => map.mass_msun.map(() => p)),
         hovertemplate: "M = %{x:.2f} M☉<br>P<sub>rot</sub> = %{customdata:.3g} d<extra></extra>",
       } as Data,
+      ...(starProtDays
+        ? [
+            {
+              type: "scatter",
+              mode: "markers",
+              x: [massMsun],
+              y: [Math.log10(starProtDays)],
+              marker: {
+                size: 13,
+                color: "#ffffff",
+                symbol: "star",
+                line: { color: "#111111", width: 1.5 },
+              },
+              hovertemplate: `Your star<br>M = %{x:.3g} M☉<br>P<sub>rot</sub> = ${starProtDays.toPrecision(3)} d<extra></extra>`,
+              showlegend: false,
+            } as Data,
+          ]
+        : []),
     ];
-  }, [map]);
+  }, [map, massMsun, starProtDays]);
 
   const layout = useMemo<Partial<Layout>>(
     () => ({
@@ -103,7 +133,7 @@ export function RotationMap({ ageGyr, massMsun, massMsunErr }: RotationMapProps)
         zeroline: false,
         fixedrange: true,
       },
-      shapes: [
+      shapes: starProtDays ? [] : [
         {
           type: "line",
           xref: "x",
@@ -115,7 +145,7 @@ export function RotationMap({ ageGyr, massMsun, massMsunErr }: RotationMapProps)
           line: { color: "#111111", width: 1.5, dash: "dot" },
         },
       ],
-      annotations: [
+      annotations: starProtDays ? [] : [
         {
           x: massMsun,
           y: 1,
@@ -133,17 +163,11 @@ export function RotationMap({ ageGyr, massMsun, massMsunErr }: RotationMapProps)
         font: { ...FONT, color: "#111111" },
       },
     }),
-    [massMsun],
+    [massMsun, starProtDays],
   );
 
-  return (
-    <section className="card" style={{ marginTop: "1.25rem" }}>
-      <div className="card-title">
-        Rotation period map
-        <span className="title-math">
-          p(log₁₀ P<sub>rot</sub> | τ, M<sub>★</sub>) at {formatAgeGyr(ageGyr).text}
-        </span>
-      </div>
+  const body = (
+    <>
       {failed && !map ? (
         <p className="note">Could not load the map. Try moving the slider again.</p>
       ) : (
@@ -169,14 +193,41 @@ export function RotationMap({ ageGyr, massMsun, massMsunErr }: RotationMapProps)
           <span className="map-legend-label">more likely</span>
         </span>
         <span className="map-legend-item">
-          <span className="map-legend-line" aria-hidden />
-          <span className="map-legend-label">your star, {sigFigs(massMsun)} M☉</span>
+          {starProtDays ? (
+            <span className="map-legend-star" aria-hidden>★</span>
+          ) : (
+            <span className="map-legend-line" aria-hidden />
+          )}
+          <span className="map-legend-label">
+            your star, {sigFigs(massMsun)} M☉
+            {starProtDays ? `, ${sigFigs(starProtDays)} d` : ""}
+          </span>
         </span>
       </div>
-      <p className="card-caption">
-        At each mass, the colours show which rotation periods are most likely.
-        Drag the age slider above to watch the stars spin down.
-      </p>
+      {caption !== null && (
+        <p className="card-caption">
+          {caption ?? (
+            <>
+              At each mass, the colours show which rotation periods are most likely.
+              Drag the age slider above to watch the stars spin down.
+            </>
+          )}
+        </p>
+      )}
+    </>
+  );
+
+  if (bare) return body;
+
+  return (
+    <section className="card" style={{ marginTop: "1.25rem" }}>
+      <div className="card-title">
+        Rotation period map
+        <span className="title-math">
+          p(log₁₀ P<sub>rot</sub> | τ, M<sub>★</sub>) at {formatAgeGyr(ageGyr).text}
+        </span>
+      </div>
+      {body}
     </section>
   );
 }

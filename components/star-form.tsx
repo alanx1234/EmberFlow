@@ -8,14 +8,16 @@ interface StarFormProps {
   onSubmit: (req: AgeRequest) => void;
   busy: boolean;
   modelInfo: ModelInfo | null;
+  /** prefill, e.g. from a shared link */
+  initial?: { name?: string; prot?: string; mass?: string; massErr?: string };
 }
 
 /** Input form for the single-star estimator. */
-export function StarForm({ onSubmit, busy, modelInfo }: StarFormProps) {
-  const [name, setName] = useState("");
-  const [prot, setProt] = useState("");
-  const [mass, setMass] = useState("");
-  const [massErr, setMassErr] = useState("");
+export function StarForm({ onSubmit, busy, modelInfo, initial }: StarFormProps) {
+  const [name, setName] = useState(initial?.name ?? "");
+  const [prot, setProt] = useState(initial?.prot ?? "");
+  const [mass, setMass] = useState(initial?.mass ?? "");
+  const [massErr, setMassErr] = useState(initial?.massErr ?? "");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const range = modelInfo?.training_range;

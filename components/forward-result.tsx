@@ -13,6 +13,7 @@ import {
   PROT_TICKS,
   VLine,
 } from "./density-chart";
+import { CopyLinkButton } from "./copy-link";
 
 const CURVE_COLOR = "#1f7a8c";
 const CURVE_FILL = "rgba(31, 122, 140, 0.10)";
@@ -115,6 +116,7 @@ export function ForwardResult({ result }: { result: RotationResponse }) {
               i
             </span>
           </span>
+          <CopyLinkButton />
         </div>
       </section>
     </div>
