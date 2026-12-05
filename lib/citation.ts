@@ -1,10 +1,10 @@
 /** Citation text shared by the result card and the docs page. */
 
 export const BIBTEX = `@software{emberflow2026,
-  author  = {Xia, Alan and Van-Lane, Phil R. and Theissen, Christopher A.},
-  title   = {{EmberFlow}: Extending {ChronoFlow} for M-dwarf Gyrochronology},
+  author  = {Xia, Alan and Van-Lane, Phil R. and Theissen, Christopher A. and Cloutier, Ryan and Gagné, Jonathan and Speagle, Joshua S.},
+  title   = {{EmberFlow}: Extending {ChronoFlow} for M Dwarf Gyrochronology},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/alanx1234/ChronoFlow-EmberFlow},
 }
 

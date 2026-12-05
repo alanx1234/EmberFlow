@@ -389,7 +389,7 @@ posteriors = ef.age_posteriors(stars)  # full (n_stars, 1000) posteriors`}</code
               — the Python package, training data, and tutorial notebooks.
             </li>
             <li>
-              EmberFlow paper — Xia, Van-Lane &amp; Theissen (in preparation).
+              EmberFlow paper — Xia, Van-Lane, Theissen, Cloutier, Gagné &amp; Speagle (in preparation).
             </li>
             <li>
               <a

@@ -46,7 +46,7 @@ export default function RootLayout({
         <footer className="footer">
           <div className="container inner">
             <span>
-              EmberFlow · Xia, Van-Lane &amp; Theissen ·{" "}
+              EmberFlow · Xia, Van-Lane, Theissen, Cloutier, Gagné &amp; Speagle ·{" "}
               <Link href="/docs#citation">How to cite</Link>
             </span>
             <span>
