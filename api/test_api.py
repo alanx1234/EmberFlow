@@ -34,7 +34,7 @@ def test_model_card():
 
 
 def test_age_matches_tutorial():
-    """The example star under the 5,083-star model: 1.98 −0.49/+0.87 Gyr, 68% 1.49–2.84."""
+    """The example star under the 5,083-star model: 1.86 −0.37/+0.66 Gyr, 68% 1.49–2.52."""
     r = client.post(
         "/api/age",
         json={"prot_days": 20.0, "mass_msun": 0.55, "mass_msun_err": 0.02},
@@ -42,10 +42,10 @@ def test_age_matches_tutorial():
     assert r.status_code == 200
     body = r.json()
     s = body["summary"]
-    assert s["p50_gyr"] == pytest.approx(1.98, abs=0.02)
+    assert s["p50_gyr"] == pytest.approx(1.86, abs=0.02)
     assert s["p16_gyr"] == pytest.approx(1.49, abs=0.02)
-    assert s["p84_gyr"] == pytest.approx(2.84, abs=0.03)
-    assert s["mode_gyr"] == pytest.approx(1.90, abs=0.05)
+    assert s["p84_gyr"] == pytest.approx(2.52, abs=0.03)
+    assert s["mode_gyr"] == pytest.approx(1.83, abs=0.05)
 
     post = body["posterior"]
     assert len(post["log_age_myr"]) == 1000

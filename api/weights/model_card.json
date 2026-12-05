@@ -16,10 +16,11 @@
   "total_steps": 10000,
   "epochs": 62,
   "n_samples": 10,
+  "loss_agg": "logsumexp",
   "lr": 0.001,
   "seed": 42,
   "n_train": 5083,
-  "final_train_loss": 0.23287371793796993,
+  "final_train_loss": 0.20560590770540746,
   "distances": "Bailer-Jones et al. (2021) geometric",
   "training_range": {
     "mass_msun": [
@@ -32,7 +33,7 @@
     ],
     "age_gyr": [
       0.0008,
-      11.5
+      11.500000000000004
     ]
   }
 }

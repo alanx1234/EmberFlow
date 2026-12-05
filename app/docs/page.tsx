@@ -148,9 +148,9 @@ export default function DocsPage() {
             age posterior as the point estimate. The lower and upper uncertainties of
             the age estimate
             reflect the 68% probability interval of the posterior. For instance, an
-            estimate of 1.98{" "}
-            <span style={{ whiteSpace: "nowrap" }}>(−0.49 / +0.87) Gyr</span>{" "}
-            means 68% of the posterior mass lies between 1.49 and 2.84 Gyr.
+            estimate of 1.86{" "}
+            <span style={{ whiteSpace: "nowrap" }}>(−0.37 / +0.66) Gyr</span>{" "}
+            means 68% of the posterior mass lies between 1.49 and 2.52 Gyr.
           </p>
 
           <h2 id="ranges">Model training ranges</h2>
