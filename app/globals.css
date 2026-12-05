@@ -463,6 +463,7 @@ pre code {
   justify-content: center;
   margin-top: 1.5rem;
 }
+.btn-row .btn-row { margin-top: 0; }
 
 /* ------------------------------------------------------------- result card */
 
@@ -717,7 +718,7 @@ table.data tbody tr:last-child td { border-bottom: none; }
 
 table.data tbody tr.clickable { cursor: pointer; }
 table.data tbody tr.clickable:hover { background: #f6f3ec; }
-table.data tbody tr.selected-row { background: rgba(140, 127, 199, 0.10); }
+table.data tbody tr.selected-row { background: #f6f3ec; }
 table.data tbody tr.inspected { background: rgba(241, 90, 53, 0.06); }
 
 table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -1036,6 +1037,12 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   background: rgba(244, 162, 89, 0.10);
 }
 
+.map-th-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .map-th-name {
   font-size: 0.82rem;
   font-weight: 600;
@@ -1102,7 +1109,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   color: var(--ok);
   background: var(--ok-bg);
   border: 1px solid #cbe5d4;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   padding: 0.12rem 0.55rem;
   cursor: pointer;
 }

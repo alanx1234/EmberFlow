@@ -48,7 +48,6 @@ export function PosteriorCompare({ entries }: { entries: CompareEntry[] }) {
       xRange={AGE_RANGE}
       yTitle="Posterior density (per dex)"
       height={400}
-      showLegend
       ariaLabel={`Overlaid age posteriors for ${entries.map((e) => e.label).join(", ")}`}
     />
   );

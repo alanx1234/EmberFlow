@@ -156,7 +156,7 @@ export function ColumnMapper({
     <div>
       <div
         className="btn-row"
-        style={{ justifyContent: "space-between", marginBottom: "1rem" }}
+        style={{ justifyContent: "space-between", marginTop: 0, marginBottom: "1rem" }}
       >
         <h3 style={{ margin: 0 }}>
           Map columns{" "}

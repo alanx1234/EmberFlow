@@ -178,7 +178,7 @@ export function DensityChart({
         fixedrange: true,
         ticks: "outside",
         ticklen: 4,
-        tickcolor: "#cdd4e4",
+        tickcolor: "#d4cdbf",
       },
       yaxis: {
         title: { text: yTitle, font: { ...FONT, size: 12 } },
@@ -195,8 +195,8 @@ export function DensityChart({
         ? { orientation: "h", y: -0.18, x: 0, font: { ...FONT, size: 12 } }
         : undefined,
       hoverlabel: {
-        bgcolor: "#ffffff",
-        bordercolor: "#cdd4e4",
+        bgcolor: "#fffdf9",
+        bordercolor: "#d4cdbf",
         font: { ...FONT, size: 12.5, color: "#111111" },
       },
     };

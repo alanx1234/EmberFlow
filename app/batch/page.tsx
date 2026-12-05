@@ -231,7 +231,7 @@ export default function BatchPage() {
           <section className="card">
             <div
               className="btn-row"
-              style={{ justifyContent: "space-between", marginBottom: "0.9rem" }}
+              style={{ justifyContent: "space-between", marginTop: 0, marginBottom: "0.9rem" }}
             >
               <h3 style={{ margin: 0 }}>
                 Results{" "}
@@ -271,7 +271,7 @@ export default function BatchPage() {
             <section className="card" style={{ marginTop: "1.25rem" }}>
               <div
                 className="btn-row"
-                style={{ justifyContent: "space-between", marginBottom: "0.6rem" }}
+                style={{ justifyContent: "space-between", marginTop: 0, marginBottom: "0.6rem" }}
               >
                 <h3 style={{ margin: 0, fontFamily: "var(--font-secondary)" }}>
                   {inspected.source_id ?? "Selected star"}{" "}
