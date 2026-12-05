@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { BatchResult } from "@/lib/schemas";
 import { formatAgeWithErrors, sigFigs } from "@/lib/format-age";
+import { outOfRange, TrainingRange } from "@/lib/training-range";
 
 export const MAX_COMPARE = 5;
 const PAGE_SIZE = 25;
@@ -15,6 +16,7 @@ interface BatchTableProps {
   selectedIdxs: number[];
   onInspect: (idx: number) => void;
   onToggleSelect: (idx: number) => void;
+  range?: TrainingRange;
 }
 
 /** Sortable, searchable, paginated batch results. Click a row to inspect its
@@ -25,6 +27,7 @@ export function BatchTable({
   selectedIdxs,
   onInspect,
   onToggleSelect,
+  range,
 }: BatchTableProps) {
   const [search, setSearch] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("source_id");
@@ -130,7 +133,20 @@ export function BatchTable({
                       aria-label={`Compare ${r.source_id ?? `row ${idx + 1}`}`}
                     />
                   </td>
-                  <td>{r.source_id ?? "—"}</td>
+                  <td>
+                    {r.source_id ?? "—"}
+                    {(() => {
+                      const out = outOfRange(r, range);
+                      return out.length > 0 ? (
+                        <span
+                          className="range-flag"
+                          title={`${out.join(" and ")} outside the training range, so this age is extrapolated`}
+                        >
+                          outside range
+                        </span>
+                      ) : null;
+                    })()}
+                  </td>
                   <td className="num">{sigFigs(r.prot_days, 4)}</td>
                   <td className="num">{sigFigs(r.mass_msun, 3)}</td>
                   <td className="num">

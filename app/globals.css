@@ -1414,3 +1414,24 @@ main { flex: 1; }
   font-size: 0.92rem;
   color: var(--text-muted);
 }
+
+.range-flag {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-ember-dark);
+  background: rgba(241, 90, 53, 0.08);
+  border: 1px solid rgba(241, 90, 53, 0.3);
+  border-radius: var(--radius-sm);
+  vertical-align: 0.1em;
+  cursor: help;
+}
+
+.example-link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}

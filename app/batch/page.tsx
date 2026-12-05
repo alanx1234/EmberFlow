@@ -2,14 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ApiError, postAge, postAgeBatch } from "@/lib/api";
-import { AgeResponse, BatchResult } from "@/lib/schemas";
+import { ApiError, getModelInfo, postAge, postAgeBatch } from "@/lib/api";
+import { AgeResponse, BatchResult, ModelInfo } from "@/lib/schemas";
 import { posteriorToCsv, toCsv, ValidRow } from "@/lib/csv";
 import { downloadCsv, slugify } from "@/lib/download";
 import { formatAgeWithErrors, sigFigs } from "@/lib/format-age";
 import { BatchUploader, ParsedCsv } from "@/components/batch-uploader";
 import { ColumnMapper } from "@/components/column-mapper";
 import { BatchTable, MAX_COMPARE } from "@/components/batch-table";
+import { outOfRange } from "@/lib/training-range";
 import { PosteriorChart } from "@/components/posterior-chart";
 import { CompareEntry, PosteriorCompare, COMPARE_COLORS } from "@/components/posterior-compare";
 
@@ -35,6 +36,12 @@ export default function BatchPage() {
   const [selectedIdxs, setSelectedIdxs] = useState<number[]>([]);
   const [posteriors, setPosteriors] = useState<Record<number, AgeResponse>>({});
   const inflight = useRef(new Set<number>());
+  const [modelInfo, setModelInfo] = useState<ModelInfo | null>(null);
+  const range = modelInfo?.training_range;
+
+  useEffect(() => {
+    getModelInfo().then(setModelInfo).catch(() => {});
+  }, []);
 
   const reset = () => {
     setStage("upload");
@@ -236,7 +243,12 @@ export default function BatchPage() {
               <h3 style={{ margin: 0 }}>
                 Results{" "}
                 <span className="hint">
-                  ({results.length.toLocaleString()} stars)
+                  ({results.length.toLocaleString()} stars
+                  {(() => {
+                    const n = results.filter((r) => outOfRange(r, range).length > 0).length;
+                    return n > 0 ? `, ${n.toLocaleString()} outside training range` : "";
+                  })()}
+                  )
                 </span>
               </h3>
               <div className="btn-row">
@@ -250,6 +262,7 @@ export default function BatchPage() {
             </div>
             <BatchTable
               results={results}
+              range={range}
               inspectedIdx={inspectedIdx}
               selectedIdxs={selectedIdxs}
               onInspect={(idx) =>

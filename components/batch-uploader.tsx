@@ -77,6 +77,15 @@ export function BatchUploader({ onParsed, onError }: BatchUploaderProps) {
             <div>
               One row per star. Rotation period (days) and mass (M☉) are required.
             </div>
+            <a
+              className="example-link"
+              href="/example_stars.csv"
+              download
+              onClick={(e) => e.stopPropagation()}
+              onKeyDown={(e) => e.stopPropagation()}
+            >
+              Download an example CSV
+            </a>
           </>
         )}
         <input
