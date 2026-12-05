@@ -103,10 +103,17 @@ h3 { font-size: 1.12rem; }
 p { margin: 0.5rem 0; }
 
 a {
-  color: var(--accent-main);
-  text-decoration: none;
+  color: var(--text-main);
+  text-decoration: underline;
+  text-decoration-color: rgba(241, 90, 53, 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 120ms, text-decoration-color 120ms;
 }
-a:hover { text-decoration: underline; }
+a:hover {
+  color: var(--accent-ember-dark);
+  text-decoration-color: currentColor;
+}
 
 code, pre {
   font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
@@ -211,9 +218,9 @@ pre code {
   font-size: 0.92rem;
   color: var(--text-muted);
   padding: 0.42rem 0.75rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
-  transition: color 120ms, background 120ms;
+  transition: color 120ms, background 120ms, box-shadow 120ms;
 }
 
 .nav a:hover {
@@ -222,9 +229,9 @@ pre code {
 }
 
 .nav a.active {
-  color: #ffffff;
-  background: var(--accent-ember);
-  box-shadow: 0 2px 10px rgba(241, 90, 53, 0.35);
+  color: var(--text-main);
+  box-shadow: inset 0 -2px 0 var(--accent-ember);
+  border-radius: 0;
   font-weight: 600;
 }
 
@@ -313,8 +320,8 @@ pre code {
 .field input:focus,
 .field select:focus {
   outline: none;
-  border-color: var(--accent-main);
-  box-shadow: 0 0 0 3px rgba(31, 122, 140, 0.14);
+  border-color: var(--accent-ember);
+  box-shadow: 0 0 0 3px rgba(241, 90, 53, 0.14);
 }
 
 .field input[aria-invalid="true"] {
@@ -417,7 +424,7 @@ pre code {
   font-size: 0.92rem;
   font-weight: 600;
   padding: 0.58rem 1.15rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
   transition: background 120ms, box-shadow 120ms, transform 60ms;
@@ -431,11 +438,9 @@ pre code {
 .btn-primary {
   background: var(--accent-ember);
   color: #fff;
-  box-shadow: 0 2px 10px rgba(241, 90, 53, 0.35);
 }
 .btn-primary:hover:not(:disabled) {
   background: var(--accent-ember-dark);
-  box-shadow: 0 4px 18px rgba(241, 90, 53, 0.5);
 }
 
 .btn-secondary {
@@ -725,7 +730,7 @@ table.data th.sortable {
   cursor: pointer;
   user-select: none;
 }
-table.data th.sortable:hover { color: var(--accent-main); }
+table.data th.sortable:hover { color: var(--accent-ember-dark); }
 
 table.data td {
   padding: 0.5rem 0.8rem;
@@ -738,7 +743,7 @@ table.data tbody tr:last-child td { border-bottom: none; }
 table.data tbody tr.clickable { cursor: pointer; }
 table.data tbody tr.clickable:hover { background: #f6f3ec; }
 table.data tbody tr.selected-row { background: rgba(140, 127, 199, 0.10); }
-table.data tbody tr.inspected { background: rgba(31, 122, 140, 0.07); }
+table.data tbody tr.inspected { background: rgba(241, 90, 53, 0.06); }
 
 table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -799,8 +804,8 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2.5px solid rgba(31, 122, 140, 0.25);
-  border-top-color: var(--accent-main);
+  border: 2.5px solid rgba(241, 90, 53, 0.25);
+  border-top-color: var(--accent-ember);
   animation: spin 0.8s linear infinite;
   flex: none;
 }
@@ -976,23 +981,12 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   color: #fff;
   background: var(--accent-ember);
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   padding: 0.3rem 0.8rem;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(241, 90, 53, 0.3);
-  animation: guide-pulse 1.8s ease-in-out infinite;
 }
 .map-guide-chip:hover {
   background: var(--accent-ember-dark);
-}
-@keyframes guide-pulse {
-  0%,
-  100% {
-    box-shadow: 0 2px 8px rgba(241, 90, 53, 0.3);
-  }
-  50% {
-    box-shadow: 0 2px 15px rgba(241, 90, 53, 0.6);
-  }
 }
 .map-menu-empty {
   padding: 0.5rem 0.55rem;
@@ -1201,12 +1195,9 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   line-height: 1.9;
 }
 
-.toc a { color: var(--text-muted); display: block; transition: color 120ms, text-shadow 120ms; }
-.toc a:hover {
-  color: var(--accent-ember);
-  text-shadow: 0 0 10px rgba(241, 90, 53, 0.4);
-  text-decoration: none;
-}
+.toc a, .footer a { color: var(--text-muted); text-decoration: none; transition: color 120ms; }
+.toc a { display: block; }
+.toc a:hover, .footer a:hover { color: var(--accent-ember-dark); }
 
 .docs-layout {
   display: grid;
