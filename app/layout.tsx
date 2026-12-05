@@ -19,7 +19,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: {
-    default: "EmberFlow — M-dwarf gyrochronology",
+    default: "EmberFlow: M dwarf gyrochronology",
     template: "%s · EmberFlow",
   },
   description:

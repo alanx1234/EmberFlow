@@ -114,7 +114,7 @@ export function ColumnMapper({
   }, [validation]);
 
   const excludedTip = excludedByReason
-    .map(([reason, n]) => `${reason} — ${n.toLocaleString()} row${n === 1 ? "" : "s"}`)
+    .map(([reason, n]) => `${reason}: ${n.toLocaleString()} row${n === 1 ? "" : "s"}`)
     .join("\n");
 
   const roleOfHeader = (header: string): ColumnRole | undefined =>
@@ -161,7 +161,7 @@ export function ColumnMapper({
         <h3 style={{ margin: 0 }}>
           Map columns{" "}
           <span className="hint">
-            — {fileName}, {rows.length.toLocaleString()} rows
+            ({fileName}, {rows.length.toLocaleString()} rows)
           </span>
         </h3>
         <button className="btn btn-ghost btn-sm" onClick={onReset} disabled={busy}>
@@ -173,7 +173,7 @@ export function ColumnMapper({
         <div className="map-guide">
           <span className="map-guide-label">
             We couldn&apos;t match {missingRequired.length === 1 ? "a" : "these"}{" "}
-            required column{missingRequired.length > 1 ? "s" : ""} — assign{" "}
+            required column{missingRequired.length > 1 ? "s" : ""}. Assign{" "}
             {missingRequired.length > 1 ? "them" : "it"}:
           </span>
           {missingRequired.map((role) => (
@@ -208,7 +208,7 @@ export function ColumnMapper({
                     ))
                   ) : (
                     <div className="map-menu-empty">
-                      Every column is assigned — reassign one from the table above.
+                      Every column is assigned. Reassign one from the table above.
                     </div>
                   )}
                 </div>

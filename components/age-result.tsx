@@ -38,8 +38,8 @@ export function AgeResult({ result }: { result: AgeResponse }) {
                 className="info-tip info-tip-right"
                 tabIndex={0}
                 role="note"
-                aria-label="The single most likely age — the peak of the model's posterior distribution."
-                data-tip="The single most likely age — the peak of the model's posterior distribution."
+                aria-label="The single most likely age, at the peak of the model's posterior distribution."
+                data-tip="The single most likely age, at the peak of the model's posterior distribution."
               >
                 i
               </span>
@@ -79,8 +79,8 @@ export function AgeResult({ result }: { result: AgeResponse }) {
               className="info-tip info-tip-right"
               tabIndex={0}
               role="note"
-              aria-label="Download the age posterior — 1,000 candidate ages evaluated by the flow."
-              data-tip="Download the age posterior — 1,000 candidate ages evaluated by the flow."
+              aria-label="Download the age posterior: 1,000 candidate ages evaluated by the flow."
+              data-tip="Download the age posterior: 1,000 candidate ages evaluated by the flow."
             >
               i
             </span>

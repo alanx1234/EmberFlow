@@ -83,14 +83,14 @@ export default function DocsPage() {
           <h2 id="inputs">Required inputs</h2>
           <ul>
             <li>
-              <strong>Rotation period</strong> (days) — the measured P
+              <strong>Rotation period</strong> (days): the measured P
               <sub>rot</sub>
             </li>
             <li>
               <strong>Stellar mass</strong> (M☉)
             </li>
             <li>
-              <strong>Mass uncertainty</strong> (M☉, 1σ) — preferably a
+              <strong>Mass uncertainty</strong> (M☉, 1σ), preferably a
               symmetric mass uncertainty. Asymmetric uncertainties are
               averaged,{" "}
               <span style={{ whiteSpace: "nowrap" }}>
@@ -114,7 +114,7 @@ export default function DocsPage() {
             <Link href="/">Estimate Age</Link> runs the model in the inverse direction.
             Like ChronoFlow
             , ages are inferred with Bayes&apos; theorem by evaluating the
-            learned density over a grid of 1,000 candidate ages (1 Myr — 13.8 Gyr) at the
+            learned density over a grid of 1,000 candidate ages (1 Myr to 13.8 Gyr) at the
             star&apos;s fixed rotation period and mass, multiplying by a uniform prior in
             log τ, and then normalizing:
           </p>
@@ -400,11 +400,11 @@ posteriors = ef.age_posteriors(stars)  # full (n_stars, 1000) posteriors`}</code
                 rel="noreferrer"
               >
                 EmberFlow on GitHub
-              </a>{" "}
-              — the Python package, training data, and tutorial notebooks.
+              </a>
+              : the Python package, training data, and tutorial notebooks.
             </li>
             <li>
-              EmberFlow paper — Xia, Van-Lane, Theissen, Cloutier, Gagné &amp; Speagle (in preparation).
+              EmberFlow paper: Xia, Van-Lane, Theissen, Cloutier, Gagné &amp; Speagle (in preparation).
             </li>
             <li>
               <a
@@ -413,8 +413,8 @@ posteriors = ef.age_posteriors(stars)  # full (n_stars, 1000) posteriors`}</code
                 rel="noreferrer"
               >
                 ChronoFlow: Van-Lane et al. (2025)
-              </a>{" "}
-              — the framework EmberFlow extends.
+              </a>
+              : the framework EmberFlow extends.
             </li>
           </ul>
         </article>

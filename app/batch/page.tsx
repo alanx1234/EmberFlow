@@ -56,7 +56,7 @@ export default function BatchPage() {
   const run = async (valid: ValidRow[]) => {
     if (valid.length > MAX_STARS) {
       setError(
-        `That is ${valid.length.toLocaleString()} stars — the web tool caps batches at ${MAX_STARS.toLocaleString()}. For large catalogs use the Python package's age_posteriors() / summarize().`,
+        `That is ${valid.length.toLocaleString()} stars, but the web tool caps batches at ${MAX_STARS.toLocaleString()}. For large catalogs use the Python package's age_posteriors() / summarize().`,
       );
       return;
     }
@@ -82,7 +82,7 @@ export default function BatchPage() {
       inflight.current.clear();
     } catch (e) {
       setError(
-        e instanceof ApiError ? e.message : "Batch inference failed — please try again.",
+        e instanceof ApiError ? e.message : "Batch inference failed. Please try again.",
       );
     } finally {
       setBusy(false);
@@ -105,7 +105,7 @@ export default function BatchPage() {
       })
         .then((res) => setPosteriors((p) => ({ ...p, [idx]: res })))
         .catch(() =>
-          setError("Could not load a posterior for that star — please retry."),
+          setError("Could not load a posterior for that star. Please retry."),
         )
         .finally(() => inflight.current.delete(idx));
     },
@@ -236,7 +236,7 @@ export default function BatchPage() {
               <h3 style={{ margin: 0 }}>
                 Results{" "}
                 <span className="hint">
-                  — {results.length.toLocaleString()} stars
+                  ({results.length.toLocaleString()} stars)
                 </span>
               </h3>
               <div className="btn-row">
@@ -334,7 +334,7 @@ export default function BatchPage() {
               <h3 style={{ marginBottom: "0.3rem" }}>
                 Posterior comparison{" "}
                 <span className="hint">
-                  — {selectedIdxs.length} of {MAX_COMPARE} stars
+                  ({selectedIdxs.length} of {MAX_COMPARE} stars)
                 </span>
               </h3>
               {selectedIdxs.length === 1 && (
