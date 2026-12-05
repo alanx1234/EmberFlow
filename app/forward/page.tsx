@@ -142,7 +142,7 @@ export default function ForwardPage() {
             <div className="field-row">
               <div className="field">
                 <label htmlFor="fw-mass">
-                  Stellar mass <span className="hint">M☉</span>
+                  Stellar mass
                   {range && (
                     <span
                       className="info-tip info-tip-right"
@@ -155,17 +155,20 @@ export default function ForwardPage() {
                     </span>
                   )}
                 </label>
-                <input
-                  id="fw-mass"
-                  type="number"
-                  inputMode="decimal"
-                  step="any"
-                  min="0"
-                  value={mass}
-                  onChange={(e) => setMass(e.target.value)}
-                  placeholder="e.g. 0.35"
-                  aria-invalid={!!errors.mass}
-                />
+                <div className="input-unit">
+                  <input
+                    id="fw-mass"
+                    type="number"
+                    inputMode="decimal"
+                    step="any"
+                    min="0"
+                    value={mass}
+                    onChange={(e) => setMass(e.target.value)}
+                    placeholder="e.g. 0.35"
+                    aria-invalid={!!errors.mass}
+                  />
+                  <span className="unit">M☉</span>
+                </div>
                 {errors.mass && <div className="error-text">{errors.mass}</div>}
               </div>
               <div className="field">
@@ -181,17 +184,20 @@ export default function ForwardPage() {
                     i
                   </span>
                 </label>
-                <input
-                  id="fw-mass-err"
-                  type="number"
-                  inputMode="decimal"
-                  step="any"
-                  min="0"
-                  value={massErr}
-                  onChange={(e) => setMassErr(e.target.value)}
-                  placeholder="e.g. 0.02"
-                  aria-invalid={!!errors.massErr}
-                />
+                <div className="input-unit">
+                  <input
+                    id="fw-mass-err"
+                    type="number"
+                    inputMode="decimal"
+                    step="any"
+                    min="0"
+                    value={massErr}
+                    onChange={(e) => setMassErr(e.target.value)}
+                    placeholder="e.g. 0.02"
+                    aria-invalid={!!errors.massErr}
+                  />
+                  <span className="unit">M☉</span>
+                </div>
                 {errors.massErr && (
                   <div className="error-text">{errors.massErr}</div>
                 )}

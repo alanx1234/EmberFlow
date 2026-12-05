@@ -72,9 +72,10 @@ export function ForwardResult({ result }: { result: RotationResponse }) {
 
       <section className="card" style={{ marginTop: "1.25rem" }}>
         <div className="card-title">
-          p(log₁₀ P<sub>rot</sub> | τ, M<sub>★</sub>,{" "}
-          <span style={{ textTransform: "none" }}>σ</span>
-          <sub>M</sub>)
+          Rotation period distribution
+          <span className="title-math">
+            p(log₁₀ P<sub>rot</sub> | τ, M<sub>★</sub>, σ<sub>M</sub>)
+          </span>
         </div>
         <div className="chart-box">
           <DensityChart

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BIBTEX, CITATION_NOTE } from "@/lib/citation";
+import { CodeBlock } from "@/components/code-block";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -354,42 +355,34 @@ export default function DocsPage() {
           </ul>
 
           <h2 id="python">Python installation</h2>
-          <pre>
-            <code>{`git clone https://github.com/alanx1234/ChronoFlow-EmberFlow.git
+          <CodeBlock code={`git clone https://github.com/alanx1234/ChronoFlow-EmberFlow.git
 cd ChronoFlow-EmberFlow
-uv sync          # or: pip install -e ".[plot]"`}</code>
-          </pre>
+uv sync          # or: pip install -e ".[plot]"`} />
 
           <h2 id="single">Single-star example</h2>
-          <pre>
-            <code>{`from emberflow import EmberFlow
+          <CodeBlock code={`from emberflow import EmberFlow
 
 ef = EmberFlow.load()
 post = ef.age_posterior(prot=20.0, mass=0.55, mass_err=0.02)
 
-print(post)                      # AgePosterior(1.77 -0.64/+1.04 Gyr, 68%)
-print(post.median_gyr)           # 1.77
-print(post.interval(0.68))       # (1.13, 2.81)
-post.age_gyr_grid, post.pdf      # the full posterior curve`}</code>
-          </pre>
+print(post)                      # AgePosterior(1.86 -0.37/+0.66 Gyr, 68%)
+print(post.median_gyr)           # 1.86
+print(post.interval(0.68))       # (1.49, 2.52)
+post.age_gyr_grid, post.pdf      # the full posterior curve`} />
 
           <h2 id="catalog">Catalog example</h2>
-          <pre>
-            <code>{`import pandas as pd
+          <CodeBlock code={`import pandas as pd
 from emberflow import EmberFlow
 
 ef = EmberFlow.load()
 stars = pd.read_csv("my_stars.csv")   # prot_days, mass_msun, mass_msun_err
 
 summary = ef.summarize(stars)          # median + 68% interval per star
-posteriors = ef.age_posteriors(stars)  # full (n_stars, 1000) posteriors`}</code>
-          </pre>
+posteriors = ef.age_posteriors(stars)  # full (n_stars, 1000) posteriors`} />
 
           <h2 id="citation">Citation</h2>
           <p>{CITATION_NOTE}</p>
-          <pre className="citation-block">
-            <code>{BIBTEX}</code>
-          </pre>
+          <CodeBlock className="citation-block" code={BIBTEX} />
 
           <h2 id="links">Paper &amp; code</h2>
           <ul>

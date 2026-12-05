@@ -18,6 +18,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://chronoflow-emberflow.vercel.app"),
   title: {
     default: "EmberFlow: M dwarf gyrochronology",
     template: "%s · EmberFlow",
@@ -32,7 +33,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${poppins.variable}`}>
       <body>
-        <div className="page-glow" />
         <header className="site-header">
           <div className="container inner">
             <Link href="/" className="brand">

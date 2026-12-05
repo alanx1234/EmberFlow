@@ -75,26 +75,29 @@ export function StarForm({ onSubmit, busy, modelInfo }: StarFormProps) {
 
       <div className="field">
         <label htmlFor="prot">
-          Rotation period <span className="hint">days</span>
+          Rotation period
         </label>
-        <input
-          id="prot"
-          type="number"
-          inputMode="decimal"
-          step="any"
-          min="0"
-          value={prot}
-          onChange={(e) => setProt(e.target.value)}
-          placeholder="e.g. 20"
-          aria-invalid={!!errors.prot}
-        />
+        <div className="input-unit">
+          <input
+            id="prot"
+            type="number"
+            inputMode="decimal"
+            step="any"
+            min="0"
+            value={prot}
+            onChange={(e) => setProt(e.target.value)}
+            placeholder="e.g. 20"
+            aria-invalid={!!errors.prot}
+          />
+          <span className="unit">days</span>
+        </div>
         {errors.prot && <div className="error-text">{errors.prot}</div>}
       </div>
 
       <div className="field-row">
         <div className="field">
           <label htmlFor="mass">
-            Stellar mass <span className="hint">M☉</span>
+            Stellar mass
             {range && (
               <span
                 className="info-tip"
@@ -107,17 +110,20 @@ export function StarForm({ onSubmit, busy, modelInfo }: StarFormProps) {
               </span>
             )}
           </label>
-          <input
-            id="mass"
-            type="number"
-            inputMode="decimal"
-            step="any"
-            min="0"
-            value={mass}
-            onChange={(e) => setMass(e.target.value)}
-            placeholder="e.g. 0.55"
-            aria-invalid={!!errors.mass}
-          />
+          <div className="input-unit">
+            <input
+              id="mass"
+              type="number"
+              inputMode="decimal"
+              step="any"
+              min="0"
+              value={mass}
+              onChange={(e) => setMass(e.target.value)}
+              placeholder="e.g. 0.55"
+              aria-invalid={!!errors.mass}
+            />
+            <span className="unit">M☉</span>
+          </div>
           {errors.mass && <div className="error-text">{errors.mass}</div>}
         </div>
         <div className="field">
@@ -133,17 +139,20 @@ export function StarForm({ onSubmit, busy, modelInfo }: StarFormProps) {
               i
             </span>
           </label>
-          <input
-            id="mass-err"
-            type="number"
-            inputMode="decimal"
-            step="any"
-            min="0"
-            value={massErr}
-            onChange={(e) => setMassErr(e.target.value)}
-            placeholder="e.g. 0.02"
-            aria-invalid={!!errors.massErr}
-          />
+          <div className="input-unit">
+            <input
+              id="mass-err"
+              type="number"
+              inputMode="decimal"
+              step="any"
+              min="0"
+              value={massErr}
+              onChange={(e) => setMassErr(e.target.value)}
+              placeholder="e.g. 0.02"
+              aria-invalid={!!errors.massErr}
+            />
+            <span className="unit">M☉</span>
+          </div>
           {errors.massErr && <div className="error-text">{errors.massErr}</div>}
         </div>
       </div>

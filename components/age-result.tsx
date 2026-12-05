@@ -46,14 +46,30 @@ export function AgeResult({ result }: { result: AgeResponse }) {
             </div>
             <div className="v">{formatAgeGyr(summary.mode_gyr).text}</div>
           </div>
+          <div className="detail-item">
+            <div className="k">
+              68% interval
+              <span
+                className="info-tip info-tip-right"
+                tabIndex={0}
+                role="note"
+                aria-label="The 16th to 84th percentile of the posterior: the age lies in this range with 68% probability."
+                data-tip="The 16th to 84th percentile of the posterior: the age lies in this range with 68% probability."
+              >
+                i
+              </span>
+            </div>
+            <div className="v">{intervalText(summary.p16_gyr, summary.p84_gyr)}</div>
+          </div>
         </div>
       </section>
 
       <section className="card" style={{ marginTop: "1.25rem" }}>
         <div className="card-title">
-          Posterior p(log₁₀ τ | P<sub>rot</sub>, M<sub>★</sub>,{" "}
-          <span style={{ textTransform: "none" }}>σ</span>
-          <sub>M</sub>)
+          Age posterior
+          <span className="title-math">
+            p(log₁₀ τ | P<sub>rot</sub>, M<sub>★</sub>, σ<sub>M</sub>)
+          </span>
         </div>
         <div className="chart-box">
           <PosteriorChart
@@ -89,4 +105,11 @@ export function AgeResult({ result }: { result: AgeResponse }) {
       </section>
     </div>
   );
+}
+
+/** "1.49–2.52 Gyr", with the unit once when both ends share it. */
+function intervalText(loGyr: number, hiGyr: number): string {
+  const lo = formatAgeGyr(loGyr);
+  const hi = formatAgeGyr(hiGyr);
+  return lo.unit === hi.unit ? `${lo.value}–${hi.value} ${hi.unit}` : `${lo.text} – ${hi.text}`;
 }
