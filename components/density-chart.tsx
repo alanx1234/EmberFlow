@@ -52,7 +52,7 @@ interface DensityChartProps {
 }
 
 const FONT = { family: "var(--font-poppins), 'Poppins', sans-serif", size: 12.5, color: "#555555" };
-const GRID = "#edf0f7";
+const GRID = "#efebe3";
 
 /** Shared density/posterior chart: logarithmically positioned x-axis with
  * human-readable ticks, a dot that follows the hovered curve, and tooltips
