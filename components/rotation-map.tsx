@@ -173,9 +173,9 @@ export function RotationMap({ ageGyr, massMsun, massMsunErr }: RotationMapProps)
           <span className="map-legend-label">your star, {sigFigs(massMsun)} M☉</span>
         </span>
       </div>
-      <p className="map-caption">
+      <p className="card-caption">
         Each mass column is its own distribution of rotation periods. Drag the
-        age slider to watch the stars spin down.
+        age slider above to watch the stars spin down.
       </p>
     </section>
   );

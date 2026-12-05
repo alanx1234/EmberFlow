@@ -972,12 +972,6 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   height: 5px;
   background: var(--border-strong);
 }
-.explore-hint {
-  margin: 0.6rem 0 0;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  text-align: center;
-}
 
 /* ------------------------------------------------- interactive column mapper */
 
@@ -1410,7 +1404,8 @@ main { flex: 1; }
   height: 16px;
   border-left: 2px dotted var(--text-main);
 }
-.map-caption {
+/* italic serif caption under a chart or control */
+.card-caption {
   margin: 0.6rem auto 0;
   max-width: 34rem;
   text-align: center;
