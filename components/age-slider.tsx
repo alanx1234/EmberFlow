@@ -117,7 +117,7 @@ export function AgeSlider({
         ))}
       </div>
       <p className="card-caption">
-        Drag to see how the learned rotation-period distribution changes with age.
+        Drag to see how the learned rotation period distribution changes with age.
       </p>
     </section>
   );

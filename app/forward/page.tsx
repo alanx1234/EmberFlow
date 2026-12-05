@@ -255,7 +255,7 @@ export default function ForwardPage() {
               <h3>No prediction yet</h3>
               <p>
                 Give the model an age and a mass and it will return the full
-                rotation-period distribution it has learned.
+                rotation period distribution it has learned.
               </p>
             </div>
           )}

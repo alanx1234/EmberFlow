@@ -111,8 +111,8 @@ export function ForwardResult({ result }: { result: RotationResponse }) {
               className="info-tip info-tip-right"
               tabIndex={0}
               role="note"
-              aria-label="Download the rotation-period distribution: 500 candidate periods evaluated by the flow."
-              data-tip="Download the rotation-period distribution: 500 candidate periods evaluated by the flow."
+              aria-label="Download the rotation period distribution: 500 candidate periods evaluated by the flow."
+              data-tip="Download the rotation period distribution: 500 candidate periods evaluated by the flow."
             >
               i
             </span>

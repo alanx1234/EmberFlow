@@ -14,7 +14,7 @@ export function posteriorHoverLabel(
   return `Age: ${formatAgeGyr(ageGyr).text}<br>Posterior density: ${sigFigs(densityPerDex, 3)} per dex`;
 }
 
-/** Tooltip text for a point on the rotation-period density curve. */
+/** Tooltip text for a point on the rotation period density curve. */
 export function rotationHoverLabel(
   protDays: number,
   densityPerDex: number,
