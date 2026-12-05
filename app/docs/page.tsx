@@ -128,6 +128,21 @@ export default function DocsPage() {
             </em>
           </p>
 
+          <figure className="docs-figure">
+            <img
+              src="/figures/fixed_age_slices.png"
+              alt="Learned rotation period distributions versus mass at fixed ages, compared with the training stars"
+              width={1600}
+              height={1243}
+              loading="lazy"
+            />
+            <figcaption>
+              Learned rotation period distributions at fixed ages, with the
+              training stars weighted by their probability of falling in each
+              age slice (from the EmberFlow paper).
+            </figcaption>
+          </figure>
+
           <p>
             <Link href="/batch">Batch Estimates</Link> allows you to upload your
             own file of M dwarf rotators and obtain age estimates. For more
