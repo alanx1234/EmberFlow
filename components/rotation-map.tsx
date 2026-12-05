@@ -207,12 +207,8 @@ export function RotationMap({
       </div>
       {caption !== null && (
         <p className="card-caption">
-          {caption ?? (
-            <>
-              At each mass, the colours show which rotation periods are most likely.
-              Drag the age slider above to watch the stars spin down.
-            </>
-          )}
+          {caption ??
+            "At each mass, the colors show which rotation periods are most likely."}
         </p>
       )}
     </>
