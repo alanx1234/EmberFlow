@@ -174,8 +174,8 @@ export function RotationMap({ ageGyr, massMsun, massMsunErr }: RotationMapProps)
         </span>
       </div>
       <p className="card-caption">
-        Each mass column is its own distribution of rotation periods. Drag the
-        age slider above to watch the stars spin down.
+        At each mass, the colours show which rotation periods are most likely.
+        Drag the age slider above to watch the stars spin down.
       </p>
     </section>
   );
