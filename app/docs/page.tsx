@@ -4,6 +4,7 @@ import { BIBTEX, CITATION_NOTE } from "@/lib/citation";
 import { CodeBlock } from "@/components/code-block";
 import { FigureTabs } from "@/components/figure-tabs";
 import { Msun } from "@/components/msun";
+import { Toc } from "@/components/toc";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -41,13 +42,7 @@ export default function DocsPage() {
 
       <div className="docs-layout">
         <aside>
-          <nav className="toc" aria-label="On this page">
-            {SECTIONS.map(([id, label]) => (
-              <a key={id} href={`#${id}`}>
-                {label}
-              </a>
-            ))}
-          </nav>
+          <Toc sections={SECTIONS} />
         </aside>
 
         <article className="docs-prose">
