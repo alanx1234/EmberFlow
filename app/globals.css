@@ -807,7 +807,7 @@ table.data th {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
-  background: #f8f6f1;
+  background: #f3efe6;
   border-bottom: 1px solid var(--border);
   padding: 0.55rem 0.8rem;
   white-space: nowrap;
@@ -1675,7 +1675,7 @@ table.data.sources {
   table-layout: auto;
 }
 table.data.sources th {
-  background: #fcefe8;
+  background: #f3efe6;
   padding: 0.6rem 0.6rem 0.5rem;
 }
 table.data.sources td {
@@ -1693,7 +1693,7 @@ table.data.sources td:first-child { width: 30%; }
 table.data.sources td:nth-child(2),
 table.data.sources td:nth-child(3) { color: var(--text-muted); }
 table.data.sources tr.total-row td {
-  background: #fcefe8;
+  background: #f3efe6;
   border-top: 1px solid var(--border);
   border-bottom: none;
 }
