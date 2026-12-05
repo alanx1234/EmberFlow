@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BIBTEX, CITATION_NOTE } from "@/lib/citation";
 import { CodeBlock } from "@/components/code-block";
+import { FigureTabs } from "@/components/figure-tabs";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -129,20 +130,38 @@ export default function DocsPage() {
             </em>
           </p>
 
-          <figure className="docs-figure">
-            <img
-              src="/figures/fixed_age_slices.png"
-              alt="Learned rotation period distributions versus mass at fixed ages, compared with the training stars"
-              width={1600}
-              height={1243}
-              loading="lazy"
-            />
-            <figcaption>
-              Learned rotation period distributions at fixed ages, with the
-              training stars weighted by their probability of falling in each
-              age slice (from the EmberFlow paper).
-            </figcaption>
-          </figure>
+          <FigureTabs
+            figures={[
+              {
+                label: "Fixed ages",
+                src: "/figures/fixed_age_slices.png",
+                alt: "Learned rotation period distributions versus mass at fixed ages, compared with the training stars",
+                width: 1600,
+                height: 1243,
+                caption: (
+                  <>
+                    Learned rotation period distributions across mass at fixed
+                    ages, with the training stars weighted by their probability of
+                    falling in each age slice.
+                  </>
+                ),
+              },
+              {
+                label: "Fixed masses",
+                src: "/figures/fixed_mass_slices.png",
+                alt: "Learned rotation period distributions versus age in mass bins, compared with the training stars",
+                width: 1600,
+                height: 929,
+                caption: (
+                  <>
+                    Learned rotation period distributions across age in mass
+                    bins, with the training stars weighted by their probability of
+                    falling in each bin. Both figures are from the EmberFlow paper.
+                  </>
+                ),
+              },
+            ]}
+          />
 
           <p>
             <Link href="/batch">Batch Estimates</Link> allows you to upload your

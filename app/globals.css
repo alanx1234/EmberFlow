@@ -1293,7 +1293,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   align-items: baseline;
   gap: 0.7rem;
   padding: 0.5rem 0.85rem 0.5rem 1.6rem;
-  background: #f8f6f1;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
