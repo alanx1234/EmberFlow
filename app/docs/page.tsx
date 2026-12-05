@@ -74,7 +74,7 @@ export default function DocsPage() {
             inverting this learned density with Bayes&apos; theorem. As a result,
             each star receives a full age posterior instead of a single point
             estimate. This especially matters for M dwarfs, as their
-            mass-dependent spin-down means a single rotation period can map to
+            mass-dependent spindown means a single rotation period can map to
             multiple ages, and a posterior illustrates that ambiguity in an honest way.
           </p>
 
@@ -106,7 +106,7 @@ export default function DocsPage() {
             <sub>★</sub>). The <Link href="/forward">Forward Model</Link> page
             runs it in this direction: given an age and mass, it returns
             the distribution of rotation periods the model expects.
-            Essentially, this is what the model has internalized about spin-down behavior
+            Essentially, this is what the model has internalized about spindown behavior
             at a fixed age and mass.
           </p>
           <p>
