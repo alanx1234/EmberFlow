@@ -218,8 +218,8 @@ export default function DocsPage() {
             The catalog contains 5,083 unique M dwarfs with measured rotation
             periods and calibrated ages, compiled from the following sources:
           </p>
-          <div className="table-scroll">
-            <table className="data">
+          <div className="table-scroll sources-wrap">
+            <table className="data sources">
               <thead>
                 <tr>
                   <th>Source</th>
@@ -328,7 +328,10 @@ export default function DocsPage() {
                     </a>
                   </td>
                   <td>Old-disk M dwarfs</td>
-                  <td>Approximate old-disk age (10 Gyr)</td>
+                  <td>
+                    Approximate old-disk age{" "}
+                    <span style={{ whiteSpace: "nowrap" }}>(10 Gyr)</span>
+                  </td>
                   <td className="num">4</td>
                 </tr>
                 <tr>
@@ -345,7 +348,7 @@ export default function DocsPage() {
                   <td>White-dwarf total ages</td>
                   <td className="num">4</td>
                 </tr>
-                <tr>
+                <tr className="total-row">
                   <td>
                     <strong>Total</strong>
                   </td>

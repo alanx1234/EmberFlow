@@ -1650,3 +1650,39 @@ sub.msun {
 }
 .range-sym .upright { font-style: normal; }
 .docs-prose sub { line-height: 0; }
+
+/* docs: training-data sources table (wraps instead of scrolling) */
+.table-scroll.sources-wrap {
+  overflow-x: visible;
+}
+table.data.sources {
+  background: var(--surface);
+  font-size: 0.86rem;
+  table-layout: auto;
+}
+table.data.sources th {
+  background: #fcefe8;
+  padding: 0.6rem 0.6rem 0.5rem;
+}
+table.data.sources td {
+  white-space: normal;
+  vertical-align: top;
+  padding: 0.5rem 0.6rem;
+  line-height: 1.4;
+  border-bottom: 1px solid #efeadf;
+}
+table.data.sources th:first-child,
+table.data.sources td:first-child { padding-left: 0.9rem; }
+table.data.sources th:last-child,
+table.data.sources td:last-child { padding-right: 0.9rem; white-space: nowrap; }
+table.data.sources td:first-child { width: 30%; }
+table.data.sources td:nth-child(2),
+table.data.sources td:nth-child(3) { color: var(--text-muted); }
+table.data.sources tr.total-row td {
+  background: #fcefe8;
+  border-top: 1px solid var(--border);
+  border-bottom: none;
+}
+@media (max-width: 640px) {
+  .table-scroll.sources-wrap { overflow-x: auto; }
+}
