@@ -65,3 +65,10 @@ export function formatAgeWithErrors(
 export function formatDays(days: number, sig = 3): string {
   return `${sigFigs(days, sig)} d`;
 }
+
+/** "1.49–2.52 Gyr", with the unit once when both ends share it. */
+export function intervalText(loGyr: number, hiGyr: number): string {
+  const lo = formatAgeGyr(loGyr);
+  const hi = formatAgeGyr(hiGyr);
+  return lo.unit === hi.unit ? `${lo.value}–${hi.value} ${hi.unit}` : `${lo.text} – ${hi.text}`;
+}

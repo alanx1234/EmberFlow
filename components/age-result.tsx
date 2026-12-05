@@ -1,7 +1,7 @@
 "use client";
 
 import { AgeResponse } from "@/lib/schemas";
-import { formatAgeGyr, formatAgeWithErrors } from "@/lib/format-age";
+import { formatAgeGyr, formatAgeWithErrors, intervalText } from "@/lib/format-age";
 import { posteriorToCsv } from "@/lib/csv";
 import { downloadCsv, slugify } from "@/lib/download";
 import { PosteriorChart } from "./posterior-chart";
@@ -107,9 +107,3 @@ export function AgeResult({ result }: { result: AgeResponse }) {
   );
 }
 
-/** "1.49–2.52 Gyr", with the unit once when both ends share it. */
-function intervalText(loGyr: number, hiGyr: number): string {
-  const lo = formatAgeGyr(loGyr);
-  const hi = formatAgeGyr(hiGyr);
-  return lo.unit === hi.unit ? `${lo.value}–${hi.value} ${hi.unit}` : `${lo.text} – ${hi.text}`;
-}

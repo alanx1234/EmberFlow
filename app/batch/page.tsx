@@ -6,7 +6,7 @@ import { ApiError, getModelInfo, postAge, postAgeBatch } from "@/lib/api";
 import { AgeResponse, BatchResult, ModelInfo } from "@/lib/schemas";
 import { posteriorToCsv, toCsv, ValidRow } from "@/lib/csv";
 import { downloadCsv, slugify } from "@/lib/download";
-import { formatAgeWithErrors, sigFigs } from "@/lib/format-age";
+import { formatAgeGyr, formatAgeWithErrors, intervalText, sigFigs } from "@/lib/format-age";
 import { BatchUploader, ParsedCsv } from "@/components/batch-uploader";
 import { ColumnMapper } from "@/components/column-mapper";
 import { BatchTable, MAX_COMPARE } from "@/components/batch-table";
@@ -159,12 +159,8 @@ export default function BatchPage() {
     inspectedIdx !== null && results ? results[inspectedIdx] : null;
   const inspectedPosterior =
     inspectedIdx !== null ? posteriors[inspectedIdx] : undefined;
-  const inspectedFmt = inspectedPosterior
-    ? formatAgeWithErrors(
-        inspectedPosterior.summary.p50_gyr,
-        inspectedPosterior.summary.p50_gyr - inspectedPosterior.summary.p16_gyr,
-        inspectedPosterior.summary.p84_gyr - inspectedPosterior.summary.p50_gyr,
-      )
+  const inspectedRowFmt = inspected
+    ? formatAgeWithErrors(inspected.age_gyr, inspected.age_err_lo_gyr, inspected.age_err_hi_gyr)
     : null;
 
   const compareEntries: CompareEntry[] = selectedIdxs
@@ -281,64 +277,111 @@ export default function BatchPage() {
           </section>
 
           {inspected && (
-            <section className="card" style={{ marginTop: "1.25rem" }}>
-              <div
-                className="btn-row"
-                style={{ justifyContent: "space-between", marginTop: 0, marginBottom: "0.6rem" }}
+            <section className="card inspector" style={{ marginTop: "1.25rem" }}>
+              <button
+                type="button"
+                className="inspector-close"
+                onClick={() => setInspectedIdx(null)}
+                aria-label="Close"
+                title="Close"
               >
-                <h3 style={{ margin: 0, fontFamily: "var(--font-secondary)" }}>
-                  {inspected.source_id ?? "Selected star"}{" "}
-                  <span className="hint">
-                    ({sigFigs(inspected.prot_days, 4)} d,{" "}
-                    {sigFigs(inspected.mass_msun, 3)} M☉)
-                  </span>
-                </h3>
-                <button
-                  className="btn btn-ghost btn-sm"
-                  onClick={() => setInspectedIdx(null)}
-                >
-                  Close
-                </button>
+                ×
+              </button>
+              <div className="inspector-summary">
+                <div className="card-title" style={{ marginBottom: "0.35rem" }}>
+                  Inspected star
+                </div>
+                <h3 className="inspector-name">{inspected.source_id ?? "Selected star"}</h3>
+                {outOfRange(inspected, range).length > 0 && (
+                  <span className="range-flag inspector-flag">outside training range</span>
+                )}
+
+                <dl className="inspector-stats inspector-inputs">
+                  <div>
+                    <dt>Rotation period</dt>
+                    <dd>
+                      {sigFigs(inspected.prot_days, 4)} <small>d</small>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Mass</dt>
+                    <dd>
+                      {sigFigs(inspected.mass_msun, 3)}
+                      {inspected.mass_msun_err > 0 && (
+                        <small> ± {sigFigs(inspected.mass_msun_err, 2)}</small>
+                      )}{" "}
+                      <small>M☉</small>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>68% interval</dt>
+                    <dd>
+                      {intervalText(
+                        inspected.age_gyr - inspected.age_err_lo_gyr,
+                        inspected.age_gyr + inspected.age_err_hi_gyr,
+                      )}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Posterior mode</dt>
+                    <dd>
+                      {inspectedPosterior
+                        ? formatAgeGyr(inspectedPosterior.summary.mode_gyr).text
+                        : "…"}
+                    </dd>
+                  </div>
+                </dl>
+
+                {inspectedRowFmt && (
+                  <div className="inspector-age">
+                    <div className="inspector-value">
+                      {inspectedRowFmt.value}
+                      <span className="unit">{inspectedRowFmt.unit}</span>
+                    </div>
+                    <div className="inspector-unc">
+                      −{inspectedRowFmt.errLo} / +{inspectedRowFmt.errHi} {inspectedRowFmt.unit}
+                    </div>
+                  </div>
+                )}
+
+                <div className="inspector-actions">
+                  <button
+                    className="btn btn-secondary btn-sm"
+                    disabled={!inspectedPosterior}
+                    onClick={() =>
+                      inspectedPosterior &&
+                      downloadCsv(
+                        `${slugify(inspected.source_id ?? "star")}_posterior.csv`,
+                        posteriorToCsv(inspectedPosterior.posterior),
+                      )
+                    }
+                  >
+                    Posterior CSV
+                  </button>
+                </div>
               </div>
-              {inspectedFmt && (
-                <div className="batch-estimate">
-                  <span className="batch-estimate-val">
-                    {inspectedFmt.value}
-                    <span className="unit"> {inspectedFmt.unit}</span>
-                  </span>
-                  <span className="batch-estimate-unc">
-                    −{inspectedFmt.errLo} / +{inspectedFmt.errHi} {inspectedFmt.unit}
+
+              <div className="inspector-chart">
+                <div className="card-title">
+                  Age posterior
+                  <span className="title-math">
+                    p(log₁₀ τ | P<sub>rot</sub>, M<sub>★</sub>, σ<sub>M</sub>)
                   </span>
                 </div>
-              )}
-              {!inspectedPosterior ? (
-                <div className="loading-block">
-                  <span className="spinner" aria-hidden /> Loading posterior…
-                </div>
-              ) : (
-                <>
+                {!inspectedPosterior ? (
+                  <div className="loading-block" style={{ height: 380 }}>
+                    <span className="spinner" aria-hidden /> Loading posterior…
+                  </div>
+                ) : (
                   <PosteriorChart
                     posterior={inspectedPosterior.posterior}
                     p16Gyr={inspectedPosterior.summary.p16_gyr}
                     p50Gyr={inspectedPosterior.summary.p50_gyr}
                     p84Gyr={inspectedPosterior.summary.p84_gyr}
-                    height={340}
+                    height={380}
                   />
-                  <div className="btn-row" style={{ marginTop: "0.6rem" }}>
-                    <button
-                      className="btn btn-secondary btn-sm"
-                      onClick={() =>
-                        downloadCsv(
-                          `${slugify(inspected.source_id ?? "star")}_posterior.csv`,
-                          posteriorToCsv(inspectedPosterior.posterior),
-                        )
-                      }
-                    >
-                      Download posterior CSV
-                    </button>
-                  </div>
-                </>
-              )}
+                )}
+              </div>
             </section>
           )}
 
@@ -382,10 +425,10 @@ export default function BatchPage() {
             </section>
           )}
 
-          <p className="note" style={{ marginTop: "1.25rem" }}>
-            Inspect any star to download its posterior CSV of 1,000 age points
-            evaluated by the model. For every full posterior at once, see the{" "}
-            <Link href="/docs">Python guide in the documentation</Link>.
+          <p className="card-caption" style={{ marginTop: "1.25rem" }}>
+            Inspect any star to download its posterior of 1,000 age points. For
+            every full posterior at once, see the{" "}
+            <Link href="/docs#catalog">Python guide in the documentation</Link>.
           </p>
         </>
       )}
