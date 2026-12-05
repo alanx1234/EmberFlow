@@ -6,6 +6,7 @@ import { ModelInfo, RotationResponse } from "@/lib/schemas";
 import { sigFigs } from "@/lib/format-age";
 import { ForwardResult } from "@/components/forward-result";
 import { AgeSlider } from "@/components/age-slider";
+import { RotationMap } from "@/components/rotation-map";
 
 interface Explore {
   id: number;
@@ -25,6 +26,7 @@ export default function ForwardPage() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<RotationResponse | null>(null);
   const [explore, setExplore] = useState<Explore | null>(null);
+  const [mapAge, setMapAge] = useState<number | null>(null);
 
   useEffect(() => {
     getModelInfo().then(setModelInfo).catch(() => {});
@@ -60,6 +62,7 @@ export default function ForwardPage() {
       setResult(res);
       // reset the explore slider to this new prediction (id remounts it)
       setExplore({ id: Date.now(), mass: m!, massErr: me!, age: ageGyr });
+      setMapAge(ageGyr);
     } catch (err) {
       setResult(null);
       setExplore(null);
@@ -244,6 +247,14 @@ export default function ForwardPage() {
               minGyr={range.age_gyr[0]}
               maxGyr={range.age_gyr[1]}
               onResult={setResult}
+              onAgeChange={setMapAge}
+            />
+          )}
+          {result && explore && mapAge !== null && (
+            <RotationMap
+              ageGyr={mapAge}
+              massMsun={explore.mass}
+              massMsunErr={explore.massErr}
             />
           )}
         </div>

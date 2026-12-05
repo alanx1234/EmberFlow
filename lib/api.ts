@@ -10,6 +10,8 @@ import {
   RotationRequest,
   RotationResponse,
   rotationResponseSchema,
+  RotationMapResponse,
+  rotationMapResponseSchema,
 } from "./schemas";
 
 export class ApiError extends Error {
@@ -74,4 +76,12 @@ export const postAgeBatch = (req: BatchRequest): Promise<BatchResponse> =>
 export const postRotation = (req: RotationRequest): Promise<RotationResponse> =>
   request("/api/rotation", { method: "POST", body: JSON.stringify(req) }, (d) =>
     rotationResponseSchema.parse(d),
+  );
+
+export const postRotationMap = (req: {
+  age_gyr: number;
+  mass_msun_err: number;
+}): Promise<RotationMapResponse> =>
+  request("/api/rotation/map", { method: "POST", body: JSON.stringify(req) }, (d) =>
+    rotationMapResponseSchema.parse(d),
   );

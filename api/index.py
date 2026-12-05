@@ -65,6 +65,13 @@ class BatchRequest(BaseModel):
     prior: Prior = "flat_in_log_age"
 
 
+class RotationMapRequest(BaseModel):
+    age_gyr: float = Field(gt=0)
+    mass_msun_err: float = Field(default=0.0, ge=0)
+    n_mass: int = Field(default=60, ge=10, le=120)
+    n_prot: int = Field(default=140, ge=20, le=300)
+
+
 class RotationRequest(BaseModel):
     age_gyr: float = Field(gt=0)
     mass_msun: float = Field(gt=0)
@@ -218,3 +225,27 @@ def rotation(req: RotationRequest):
     if samples is not None:
         body["samples_days"] = _round(samples, 5)
     return body
+
+
+@app.post("/api/rotation/map")
+def rotation_map(req: RotationMapRequest):
+    """p(log P_rot | age, M) over a mass x log-period grid at one age, each
+    mass column normalized per dex. Masses span the training range."""
+    r = ef.card["training_range"]
+    masses = np.linspace(r["mass_msun"][0], r["mass_msun"][1], req.n_mass)
+    logprot = np.linspace(-1.3, 2.3, req.n_prot)   # ~0.05 to 200 days
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        _, pdf = ef.prot_density(
+            age_gyr=np.full(req.n_mass, req.age_gyr),
+            mass=masses,
+            mass_err=req.mass_msun_err,
+            logprot_grid=logprot,
+        )
+    return {
+        "input": req.model_dump(),
+        "mass_msun": _round(masses, 4),
+        "log_prot": _round(logprot, 4),
+        # rows = log-period, columns = mass (heatmap z layout)
+        "density_per_dex": [_round(row, 4) for row in pdf.T],
+    }

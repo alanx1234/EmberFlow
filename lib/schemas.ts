@@ -128,3 +128,11 @@ export const rotationResponseSchema = z.object({
   samples_days: z.array(z.number()).optional(),
 });
 export type RotationResponse = z.infer<typeof rotationResponseSchema>;
+
+export const rotationMapResponseSchema = z.object({
+  mass_msun: z.array(z.number()),
+  log_prot: z.array(z.number()),
+  /** rows = log-period, columns = mass */
+  density_per_dex: z.array(z.array(z.number())),
+});
+export type RotationMapResponse = z.infer<typeof rotationMapResponseSchema>;

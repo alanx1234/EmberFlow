@@ -136,3 +136,15 @@ def test_log_grid_quantiles_gaussian():
     assert p16 == pytest.approx(10 ** (mu - sigma), rel=5e-3)
     assert p84 == pytest.approx(10 ** (mu + sigma), rel=5e-3)
     assert p16 < p50 < p84
+
+
+def test_rotation_map_shape_and_normalization():
+    r = client.post("/api/rotation/map", json={"age_gyr": 0.6, "mass_msun_err": 0.02})
+    assert r.status_code == 200
+    body = r.json()
+    m, lp, z = body["mass_msun"], body["log_prot"], np.array(body["density_per_dex"])
+    assert z.shape == (len(lp), len(m)) == (140, 60)
+    # each mass column is a density per dex over the shown period range, so it
+    # integrates to ~1 (a little mass falls outside 0.05-200 d)
+    areas = np.trapezoid(z, lp, axis=0)
+    assert np.all((areas > 0.9) & (areas < 1.01))

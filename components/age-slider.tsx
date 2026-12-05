@@ -12,6 +12,8 @@ interface AgeSliderProps {
   minGyr: number;
   maxGyr: number;
   onResult: (res: RotationResponse) => void;
+  /** called on every slider move, before the density request */
+  onAgeChange?: (ageGyr: number) => void;
 }
 
 /** Log-scaled age slider that live-updates the forward-model density at a
@@ -24,6 +26,7 @@ export function AgeSlider({
   minGyr,
   maxGyr,
   onResult,
+  onAgeChange,
 }: AgeSliderProps) {
   const [ageGyr, setAgeGyr] = useState(initialAgeGyr);
   // in-flight coalescing: at most one request at a time; while it runs we keep
@@ -63,6 +66,7 @@ export function AgeSlider({
   const onSlide = (value: number) => {
     const newAge = 10 ** (logMin + value * (logMax - logMin));
     setAgeGyr(newAge);
+    onAgeChange?.(newAge);
     if (inFlight.current) {
       pending.current = newAge;
     } else {

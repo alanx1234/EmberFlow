@@ -1380,3 +1380,42 @@ main { flex: 1; }
 .copy-btn:focus-visible { opacity: 1; }
 .copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
 @media (hover: none) { .copy-btn { opacity: 1; } }
+
+/* rotation period map legend */
+.map-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  margin-top: 0.7rem;
+}
+.map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.map-legend-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.map-legend-ramp {
+  width: 120px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+}
+.map-legend-line {
+  width: 0;
+  height: 16px;
+  border-left: 2px dotted var(--text-main);
+}
+.map-caption {
+  margin: 0.6rem auto 0;
+  max-width: 34rem;
+  text-align: center;
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
