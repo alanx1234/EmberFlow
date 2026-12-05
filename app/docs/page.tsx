@@ -87,19 +87,20 @@ export default function DocsPage() {
           <ul>
             <li>
               <strong>Rotation period</strong> (days): the measured P
-              <sub>rot</sub>
+              <sub>rot</sub>.
             </li>
             <li>
-              <strong>Stellar mass</strong> (<Msun />)
+              <strong>Stellar mass</strong> (<Msun />): the star&apos;s estimated
+              mass, ideally within the{" "}
+              <a href="#ranges">training range</a>.
             </li>
             <li>
-              <strong>Mass uncertainty</strong> (<Msun />, 1σ), preferably a
-              symmetric mass uncertainty. Asymmetric uncertainties are
-              averaged,{" "}
+              <strong>Mass uncertainty</strong> (<Msun />, 1σ): preferably
+              symmetric. Asymmetric uncertainties are averaged,{" "}
               <span style={{ whiteSpace: "nowrap" }}>
                 σ<sub>M</sub> = (σ<sub>lo</sub> + σ<sub>hi</sub>) / 2
               </span>
-              
+              .
             </li>
           </ul>
 

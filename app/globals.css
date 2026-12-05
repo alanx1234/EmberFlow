@@ -1649,3 +1649,4 @@ sub.msun {
   margin-left: 0.02em;
 }
 .range-sym .upright { font-style: normal; }
+.docs-prose sub { line-height: 0; }
